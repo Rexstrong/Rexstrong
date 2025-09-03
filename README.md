@@ -1,10 +1,17 @@
-- 👋 Hi, I’m @Rexstrong
-- 👀 Меня интересует Programming and coding
-- 🌱 Я сейчас учусь And I am developing in this direction. 
-- 💞️ Я хочу сотрудничать With everyone whose passion is science 
-- 📫 Who wants to get acquainted, you can draw to my mail! 
+import tkinter as tk
 
-<!---
-Rexstrong/Rexstrong is a ✨ special ✨ repository because its `README.md` (this file) appears on your GitHub profile.
-You can click the Preview link to take a look at your changes.
---->
+def show_message(event):
+    x = event.x_root
+    y = event.y_root
+    popup = tk.Toplevel()
+    popup.overrideredirect(True)
+    label = tk.Label(popup, text="Кнопка снова готова к нажатию!")
+    label.pack(padx=10, pady=5)
+    popup.geometry(f"+{x+10}+{y+10}")
+    root.after(1000, lambda: popup.destroy())
+root = tk.Tk()
+root.title("Пример GUI")
+button = tk.Button(root, text="Нажмите меня", command=lambda: button.event_generate('<Button-1>', x=root.winfo_pointerx(), y=root.winfo_pointery()))
+button.pack(pady=20)
+button.bind("<Button-1>", show_message)
+root.mainloop()
