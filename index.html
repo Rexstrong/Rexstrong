@@ -49,15 +49,32 @@
     footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     @media(max-width:720px){.hero{grid-template-columns:1fr;padding:64px 0 46px;gap:28px}.hero-card{max-width:420px}.grid,.about{grid-template-columns:1fr}nav{gap:12px;font-size:.85rem}.section-head{display:block}.section-head p{margin-top:8px}}
     @media(max-width:420px){.nav{align-items:flex-start;flex-direction:column}nav{width:100%;justify-content:space-between}.wrap{width:min(100% - 28px,1060px)}}
+  
+    .nav-tools{display:flex;align-items:center;gap:12px}
+    .icon-btn{min-width:42px;height:42px;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--text);cursor:pointer;font:inherit}
+    .icon-btn:hover{border-color:var(--accent)}
+    .toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 18px}
+    .search{flex:1;min-width:210px;min-height:46px;padding:0 14px;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--text);font:inherit}
+    .filter{min-height:46px;padding:0 15px;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--text);cursor:pointer}
+    .filter[aria-pressed="true"]{background:var(--accent);color:#081326;border-color:var(--accent);font-weight:800}
+    .project[hidden]{display:none}
+    .reveal{opacity:0;transform:translateY(14px);transition:opacity .55s ease,transform .55s ease}
+    .reveal.visible{opacity:1;transform:none}
+    .details{margin-top:14px}.details summary{color:var(--accent);cursor:pointer;font-weight:700}.details p{margin:8px 0 0;color:var(--muted)}
+    .top-btn{position:fixed;right:18px;bottom:18px;z-index:5;opacity:0;pointer-events:none;transform:translateY(8px);transition:.2s}
+    .top-btn.show{opacity:1;pointer-events:auto;transform:none}
+    body.light{--bg:#f3f6fc;--panel:#fff;--line:#d5deed;--text:#17233a;--muted:#58677f;background:radial-gradient(ellipse at 80% 0%,#dce8ff 0,transparent 42%),var(--bg)}
+    body.light .hero-card,body.light .project{background:linear-gradient(145deg,#fff,#edf2fb)}body.light .info{background:#fff}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}.reveal{opacity:1;transform:none}}
   </style>
 </head>
 <body>
   <header>
     <div class="wrap nav">
       <a class="logo" href="#top">REX<span>STRONG</span></a>
-      <nav aria-label="Основная навигация">
+      <div class="nav-tools"><nav aria-label="Основная навигация">
         <a href="#projects">Проекты</a><a href="#about">Информация</a><a href="https://github.com/Rexstrong" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-      </nav>
+      </nav><button class="icon-btn" id="themeToggle" type="button" aria-label="Переключить тему" title="Переключить тему">☀️</button></div>
     </div>
   </header>
   <main id="top">
@@ -80,18 +97,22 @@
     <section id="projects">
       <div class="wrap">
         <div class="section-head"><h2>Проекты</h2><p>То, над чем сейчас можно посмотреть результат.</p></div>
-        <div class="grid">
-          <article class="project">
+        <div class="toolbar" role="search"><input class="search" id="projectSearch" type="search" placeholder="Найти проект…" aria-label="Поиск проектов"><button class="filter" type="button" data-filter="all" aria-pressed="true">Все</button><button class="filter" type="button" data-filter="game" aria-pressed="false">Игры</button><button class="filter" type="button" data-filter="code" aria-pressed="false">Исходники</button></div>
+        <p id="searchStatus" aria-live="polite" style="color:var(--muted);min-height:1.5em"></p>
+        <div class="grid" id="projectGrid">
+          <article class="project reveal" data-category="game">
             <div class="tag">Игра · браузер</div>
             <h3>Battle City</h3>
             <p>Танковая игра в духе классических аркад. Есть управление с клавиатуры и сенсорный джойстик для телефона, стрельба, противники, очки и жизни.</p>
             <a class="btn primary" href="https://rexstrong.github.io/battle-city-game/" target="_blank" rel="noopener noreferrer">Играть ↗</a>
+            <details class="details"><summary>Подробнее об игре</summary><p>Открой игру в новой вкладке. На компьютере используй клавиатуру, на телефоне — экранные элементы управления.</p></details>
           </article>
-          <article class="project">
+          <article class="project reveal" data-category="code">
             <div class="tag">Исходный код</div>
             <h3>Репозитории GitHub</h3>
             <p>Исходники проектов, история изменений и новые эксперименты находятся в моём профиле GitHub.</p>
             <a class="btn" href="https://github.com/Rexstrong?tab=repositories" target="_blank" rel="noopener noreferrer">Все репозитории ↗</a>
+            <details class="details"><summary>Что можно найти?</summary><p>Код, историю изменений, описание и файлы опубликованных проектов.</p></details>
           </article>
         </div>
       </div>
@@ -109,5 +130,25 @@
   </main>
   <footer><div class="wrap"><span>© <span id="year"></span> Rexstrong</span><a href="https://github.com/Rexstrong" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div></footer>
   <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+
+  <button class="icon-btn top-btn" id="backToTop" type="button" aria-label="Наверх" title="Наверх">↑</button>
+  <script>
+    document.getElementById("year").textContent=new Date().getFullYear();
+    const themeToggle=document.getElementById("themeToggle");
+    try{if(localStorage.getItem("rexstrong-theme")==="light")document.body.classList.add("light");}catch(e){}
+    function updateThemeButton(){const light=document.body.classList.contains("light");themeToggle.textContent=light?"🌙":"☀️";themeToggle.setAttribute("aria-label",light?"Включить тёмную тему":"Включить светлую тему");}
+    updateThemeButton();
+    themeToggle.addEventListener("click",()=>{document.body.classList.toggle("light");try{localStorage.setItem("rexstrong-theme",document.body.classList.contains("light")?"light":"dark");}catch(e){}updateThemeButton();});
+    const search=document.getElementById("projectSearch"),filters=[...document.querySelectorAll("[data-filter]")],cards=[...document.querySelectorAll(".project")],status=document.getElementById("searchStatus");
+    let activeFilter="all";
+    function filterProjects(){const term=search.value.trim().toLocaleLowerCase("ru");let shown=0;cards.forEach(card=>{const visible=card.textContent.toLocaleLowerCase("ru").includes(term)&&(activeFilter==="all"||card.dataset.category===activeFilter);card.hidden=!visible;if(visible)shown++;});status.textContent=shown?"Показано проектов: "+shown:"Ничего не найдено. Попробуй изменить запрос.";}
+    search.addEventListener("input",filterProjects);
+    filters.forEach(button=>button.addEventListener("click",()=>{activeFilter=button.dataset.filter;filters.forEach(item=>item.setAttribute("aria-pressed",String(item===button)));filterProjects();}));
+    filterProjects();
+    const backToTop=document.getElementById("backToTop");
+    window.addEventListener("scroll",()=>backToTop.classList.toggle("show",window.scrollY>420),{passive:true});
+    backToTop.addEventListener("click",()=>window.scrollTo({top:0,behavior:"smooth"}));
+    if("IntersectionObserver" in window&&!window.matchMedia("(prefers-reduced-motion: reduce)").matches){const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add("visible");observer.unobserve(entry.target);}}),{threshold:.12});document.querySelectorAll(".reveal").forEach(el=>observer.observe(el));}else{document.querySelectorAll(".reveal").forEach(el=>el.classList.add("visible"));}
+  </script>
 </body>
 </html>
