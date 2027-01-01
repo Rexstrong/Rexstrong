@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <title>Проекты — Rexstrong</title>
+  <style>
+    *{box-sizing:border-box}
+    body{margin:0;background:#fff;color:#000;font:16px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif}
+    .btn{display:flex;align-items:center;justify-content:center;min-height:54px;padding:12px 18px;border:1px solid #000;border-radius:0;background:#fff;color:#000;text-decoration:none;font-weight:700;text-align:center}
+    .btn:hover,.btn:focus-visible{background:#000;color:#fff;outline:none}
+    h1,h2{margin:0;padding:14px 16px;border:1px solid #000;border-top:0;font-size:15px;letter-spacing:.08em}
+    .list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+    .item{display:flex;flex-direction:column}
+    .item .btn{min-height:100px;flex-direction:column;gap:6px}
+    small{font-size:12px;font-weight:400}
+    @media(max-width:520px){.list{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <header><a class="btn" href="index.html">← НА ГЛАВНУЮ</a></header>
+  <main>
+    <h1>ПРОЕКТЫ</h1>
+    <h2>РАБОЧИЕ ПРОЕКТЫ</h2>
+    <div class="list">
+      <article class="item"><a class="btn" href="https://rexstrong.github.io/battle-city-game/" target="_blank" rel="noopener noreferrer">BATTLE CITY<small>ОТКРЫТЬ ИГРУ ↗</small></a></article>
+    </div>
+    <h2>ИСХОДНЫЙ КОД</h2>
+    <div class="list">
+      <article class="item"><a class="btn" href="https://github.com/Rexstrong/battle-city-game" target="_blank" rel="noopener noreferrer">BATTLE CITY<small>РЕПОЗИТОРИЙ ИГРЫ ↗</small></a></article>
+      <article class="item"><a class="btn" href="https://github.com/Rexstrong/Rexstrong" target="_blank" rel="noopener noreferrer">ЛИЧНЫЙ САЙТ<small>ИСХОДНИКИ ЭТОЙ СТРАНИЦЫ ↗</small></a></article>
+      <article class="item"><a class="btn" href="https://github.com/Rexstrong?tab=repositories" target="_blank" rel="noopener noreferrer">ВСЕ РЕПОЗИТОРИИ<small>ПОЛНЫЙ СПИСОК НА GITHUB ↗</small></a></article>
+    </div>
+  </main>
+</body>
+</html>
