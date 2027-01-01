@@ -8,22 +8,21 @@
   <title>Rexstrong</title>
   <style>
     *{box-sizing:border-box}
-    body{margin:0;background:#fff;color:#000;font:16px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif}
-    .bar{display:flex;flex-wrap:wrap;width:100%}
-    .btn{display:flex;align-items:center;justify-content:center;min-height:54px;padding:12px 18px;margin:0;border:1px solid #000;border-radius:0;background:#fff;color:#000;text-decoration:none;font:700 15px/1.25 inherit;cursor:pointer;transition:background .15s,color .15s}
+    body{margin:0;min-height:100vh;min-height:100svh;background:#fff;color:#000;font:16px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif;display:flex;align-items:center;justify-content:center}
+    .nav{display:flex;flex-direction:column;width:min(320px,calc(100% - 32px))}
+    .btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:58px;padding:14px 18px;margin:0;border:1px solid #000;border-radius:0;background:#fff;color:#000;text-decoration:none;font:700 15px/1.25 inherit;cursor:pointer;transition:background .15s,color .15s}
+    .btn+.btn{border-top:0}
     .btn:hover,.btn:focus-visible{background:#000;color:#fff;outline:none}
     .brand{font-size:18px;letter-spacing:.08em}
-    .brand,.nav .btn{flex:1}
-    @media(max-width:520px){.btn{min-height:50px}}
     @media(prefers-reduced-motion:reduce){*{transition:none!important}}
   </style>
 </head>
 <body>
-  <header class="bar nav">
+  <nav class="nav" aria-label="Основная навигация">
     <a class="btn brand" href="index.html">REXSTRONG</a>
     <a class="btn" href="projects.html">ПРОЕКТЫ</a>
     <a class="btn" href="info.html">ИНФОРМАЦИЯ</a>
     <a class="btn" href="https://github.com/Rexstrong" target="_blank" rel="noopener noreferrer">GITHUB ↗</a>
-  </header>
+  </nav>
 </body>
 </html>
