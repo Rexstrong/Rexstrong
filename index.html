@@ -8,65 +8,22 @@
   <title>Rexstrong</title>
   <style>
     *{box-sizing:border-box}
-    html{scroll-behavior:smooth}
     body{margin:0;background:#fff;color:#000;font:16px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif}
     .bar{display:flex;flex-wrap:wrap;width:100%}
     .btn{display:flex;align-items:center;justify-content:center;min-height:54px;padding:12px 18px;margin:0;border:1px solid #000;border-radius:0;background:#fff;color:#000;text-decoration:none;font:700 15px/1.25 inherit;cursor:pointer;transition:background .15s,color .15s}
-    .btn:hover,.btn:focus-visible,.btn[aria-pressed="true"]{background:#000;color:#fff;outline:none}
+    .btn:hover,.btn:focus-visible{background:#000;color:#fff;outline:none}
     .brand{font-size:18px;letter-spacing:.08em}
     .brand,.nav .btn{flex:1}
-    main{width:100%}
-    section{margin:0;padding:0}
-    .section-title{margin:0;padding:13px 16px;border:1px solid #000;border-top:0;font-size:14px;letter-spacing:.08em;text-transform:uppercase}
-    .filters{display:flex;flex-wrap:wrap}
-    .filters .btn{flex:1}
-    .projects{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
-    .project{display:flex;flex-direction:column;min-width:0}
-    .project .btn{height:100%;min-height:110px;flex-direction:column;gap:5px;text-align:center}
-    .project small{font-size:12px;font-weight:400}
-    footer .btn{width:100%}
-    @media(max-width:520px){.projects{grid-template-columns:1fr}.btn{min-height:50px}}
-    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+    @media(max-width:520px){.btn{min-height:50px}}
+    @media(prefers-reduced-motion:reduce){*{transition:none!important}}
   </style>
 </head>
 <body>
   <header class="bar nav">
-    <a class="btn brand" href="#top">REXSTRONG</a>
-    <a class="btn" href="#projects">ПРОЕКТЫ</a>
+    <a class="btn brand" href="index.html">REXSTRONG</a>
+    <a class="btn" href="projects.html">ПРОЕКТЫ</a>
     <a class="btn" href="info.html">ИНФОРМАЦИЯ</a>
     <a class="btn" href="https://github.com/Rexstrong" target="_blank" rel="noopener noreferrer">GITHUB ↗</a>
   </header>
-  <main id="top">
-    <section id="projects">
-      <h1 class="section-title">ПРОЕКТЫ</h1>
-      <div class="filters" aria-label="Фильтр проектов">
-        <button class="btn" type="button" data-filter="all" aria-pressed="true">ВСЕ</button>
-        <button class="btn" type="button" data-filter="game" aria-pressed="false">ИГРЫ</button>
-        <button class="btn" type="button" data-filter="code" aria-pressed="false">ИСХОДНИКИ</button>
-      </div>
-      <div class="projects" id="projectGrid">
-        <article class="project" data-category="game">
-          <a class="btn" href="https://rexstrong.github.io/battle-city-game/" target="_blank" rel="noopener noreferrer">BATTLE CITY<small>ОТКРЫТЬ ИГРУ ↗</small></a>
-        </article>
-        <article class="project" data-category="code">
-          <a class="btn" href="https://github.com/Rexstrong?tab=repositories" target="_blank" rel="noopener noreferrer">GITHUB<small>ВСЕ РЕПОЗИТОРИИ ↗</small></a>
-        </article>
-      </div>
-    </section>
-    <section id="about">
-      <h2 class="section-title">ИНФОРМАЦИЯ</h2>
-      <a class="btn" href="https://github.com/Rexstrong" target="_blank" rel="noopener noreferrer">ПРОФИЛЬ REXSTRONG ↗</a>
-    </section>
-  </main>
-  <footer><a class="btn" href="#top">↑ НАВЕРХ</a></footer>
-  <script>
-    const filters=[...document.querySelectorAll("[data-filter]")];
-    const cards=[...document.querySelectorAll(".project")];
-    filters.forEach(button=>button.addEventListener("click",()=>{
-      const selected=button.dataset.filter;
-      filters.forEach(item=>item.setAttribute("aria-pressed",String(item===button)));
-      cards.forEach(card=>card.hidden=selected!=="all"&&card.dataset.category!==selected);
-    }));
-  </script>
 </body>
 </html>
