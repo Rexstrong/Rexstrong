@@ -3,17 +3,17 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#101522">
+  <meta name="theme-color" content="#ffffff">
   <meta name="description" content="Rexstrong — личная страница и проекты.">
   <title>Rexstrong — личная страница</title>
   <style>
-    :root{color-scheme:dark;--bg:#0b1020;--panel:#141d31;--line:#26334d;--text:#edf3ff;--muted:#a9b6ce;--accent:#79a9ff;--accent2:#a78bfa}
+    :root{color-scheme:light;--bg:#ffffff;--panel:#f7f8fa;--line:#d9dee7;--text:#202733;--muted:#657080;--accent:#2864c5;--accent2:#5688d8}
     *{box-sizing:border-box}
     html{scroll-behavior:smooth}
-    body{margin:0;background:radial-gradient(ellipse at 80% 0%,#1d2b4a 0,transparent 42%),var(--bg);color:var(--text);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+    body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
     a{color:inherit;text-decoration:none}
     .wrap{width:min(1060px,calc(100% - 36px));margin:auto}
-    header{padding:22px 0;border-bottom:1px solid #ffffff12}
+    header{padding:22px 0;border-bottom:1px solid var(--line);background:#fff}
     .nav{display:flex;align-items:center;justify-content:space-between;gap:18px}
     .logo{font-weight:850;letter-spacing:.08em;font-size:1.15rem}
     .logo span{color:var(--accent)}
@@ -25,10 +25,10 @@
     h1 span{background:linear-gradient(100deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
     .lead{max-width:620px;color:var(--muted);font-size:1.12rem}
     .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
-    .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 20px;border-radius:12px;border:1px solid var(--line);font-weight:750;transition:transform .18s,border-color .18s,background .18s}
+    .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 20px;border-radius:4px;border:1px solid var(--line);font-weight:750;transition:transform .18s,border-color .18s,background .18s}
     .btn:hover{transform:translateY(-2px);border-color:var(--accent)}
-    .primary{background:linear-gradient(110deg,#477fe0,#7659c8);border:0;color:white}
-    .hero-card{padding:28px;border:1px solid var(--line);border-radius:24px;background:linear-gradient(145deg,#1b2943dd,#111a2bdd);box-shadow:0 24px 70px #0005}
+    .primary{background:#2864c5;border:1px solid #2864c5;color:white}
+    .hero-card{padding:28px;border:1px solid var(--line);border-radius:12px;background:#f7f8fa;box-shadow:0 8px 24px #17233a0d}
     .orb{width:100%;aspect-ratio:1.25;border-radius:18px;background:radial-gradient(circle at 50% 45%,#91baff 0 5%,#547bc9 6% 14%,#263c68 15% 34%,#17243d 35% 60%,#111a2b 61%);display:grid;place-items:center;font-size:4.5rem}
     .hero-card p{color:var(--muted);margin:18px 0 0}
     section{padding:38px 0 58px}
@@ -36,26 +36,26 @@
     h2{font-size:clamp(1.7rem,4vw,2.4rem);letter-spacing:-.035em;margin:0}
     .section-head p{margin:0;color:var(--muted)}
     .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
-    .project{padding:25px;border:1px solid var(--line);border-radius:20px;background:linear-gradient(145deg,#172238,#111a2a);display:flex;flex-direction:column;min-height:240px}
+    .project{padding:25px;border:1px solid var(--line);border-radius:12px;background:#fff;box-shadow:0 5px 18px #17233a0a;display:flex;flex-direction:column;min-height:240px}
     .project .tag{font-size:.76rem;color:var(--accent);font-weight:800;letter-spacing:.1em;text-transform:uppercase}
     .project h3{font-size:1.35rem;margin:10px 0 8px}
     .project p{color:var(--muted);margin:0 0 22px}
     .project .btn{align-self:flex-start;margin-top:auto}
     .about{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-    .info{padding:24px;border:1px solid var(--line);border-radius:18px;background:#141d31}
+    .info{padding:24px;border:1px solid var(--line);border-radius:10px;background:#f7f8fa}
     .info strong{display:block;margin-bottom:6px}
     .info p{color:var(--muted);margin:0}
-    footer{border-top:1px solid #ffffff12;padding:25px 0 38px;color:var(--muted);font-size:.9rem}
+    footer{border-top:1px solid var(--line);padding:25px 0 38px;color:var(--muted);font-size:.9rem}
     footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     @media(max-width:720px){.hero{grid-template-columns:1fr;padding:64px 0 46px;gap:28px}.hero-card{max-width:420px}.grid,.about{grid-template-columns:1fr}nav{gap:12px;font-size:.85rem}.section-head{display:block}.section-head p{margin-top:8px}}
     @media(max-width:420px){.nav{align-items:flex-start;flex-direction:column}nav{width:100%;justify-content:space-between}.wrap{width:min(100% - 28px,1060px)}}
   
     .nav-tools{display:flex;align-items:center;gap:12px}
-    .icon-btn{min-width:42px;height:42px;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--text);cursor:pointer;font:inherit}
+    .icon-btn{min-width:42px;height:42px;padding:0 12px;border:1px solid var(--line);border-radius:4px;background:#fff;color:var(--text);cursor:pointer;font:inherit}
     .icon-btn:hover{border-color:var(--accent)}
     .toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 18px}
-    .search{flex:1;min-width:210px;min-height:46px;padding:0 14px;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--text);font:inherit}
-    .filter{min-height:46px;padding:0 15px;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--text);cursor:pointer}
+    .search{flex:1;min-width:210px;min-height:46px;padding:0 14px;border:1px solid var(--line);border-radius:4px;background:var(--panel);color:var(--text);font:inherit}
+    .filter{min-height:46px;padding:0 15px;border:1px solid var(--line);border-radius:4px;background:var(--panel);color:var(--text);cursor:pointer}
     .filter[aria-pressed="true"]{background:var(--accent);color:#081326;border-color:var(--accent);font-weight:800}
     .project[hidden]{display:none}
     .reveal{opacity:0;transform:translateY(14px);transition:opacity .55s ease,transform .55s ease}
@@ -63,8 +63,6 @@
     .details{margin-top:14px}.details summary{color:var(--accent);cursor:pointer;font-weight:700}.details p{margin:8px 0 0;color:var(--muted)}
     .top-btn{position:fixed;right:18px;bottom:18px;z-index:5;opacity:0;pointer-events:none;transform:translateY(8px);transition:.2s}
     .top-btn.show{opacity:1;pointer-events:auto;transform:none}
-    body.light{--bg:#f3f6fc;--panel:#fff;--line:#d5deed;--text:#17233a;--muted:#58677f;background:radial-gradient(ellipse at 80% 0%,#dce8ff 0,transparent 42%),var(--bg)}
-    body.light .hero-card,body.light .project{background:linear-gradient(145deg,#fff,#edf2fb)}body.light .info{background:#fff}
     @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}.reveal{opacity:1;transform:none}}
   </style>
 </head>
@@ -74,7 +72,7 @@
       <a class="logo" href="#top">REX<span>STRONG</span></a>
       <div class="nav-tools"><nav aria-label="Основная навигация">
         <a href="#projects">Проекты</a><a href="#about">Информация</a><a href="https://github.com/Rexstrong" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-      </nav><button class="icon-btn" id="themeToggle" type="button" aria-label="Переключить тему" title="Переключить тему">☀️</button></div>
+      </nav></div>
     </div>
   </header>
   <main id="top">
@@ -134,11 +132,6 @@
   <button class="icon-btn top-btn" id="backToTop" type="button" aria-label="Наверх" title="Наверх">↑</button>
   <script>
     document.getElementById("year").textContent=new Date().getFullYear();
-    const themeToggle=document.getElementById("themeToggle");
-    try{if(localStorage.getItem("rexstrong-theme")==="light")document.body.classList.add("light");}catch(e){}
-    function updateThemeButton(){const light=document.body.classList.contains("light");themeToggle.textContent=light?"🌙":"☀️";themeToggle.setAttribute("aria-label",light?"Включить тёмную тему":"Включить светлую тему");}
-    updateThemeButton();
-    themeToggle.addEventListener("click",()=>{document.body.classList.toggle("light");try{localStorage.setItem("rexstrong-theme",document.body.classList.contains("light")?"light":"dark");}catch(e){}updateThemeButton();});
     const search=document.getElementById("projectSearch"),filters=[...document.querySelectorAll("[data-filter]")],cards=[...document.querySelectorAll(".project")],status=document.getElementById("searchStatus");
     let activeFilter="all";
     function filterProjects(){const term=search.value.trim().toLocaleLowerCase("ru");let shown=0;cards.forEach(card=>{const visible=card.textContent.toLocaleLowerCase("ru").includes(term)&&(activeFilter==="all"||card.dataset.category===activeFilter);card.hidden=!visible;if(visible)shown++;});status.textContent=shown?"Показано проектов: "+shown:"Ничего не найдено. Попробуй изменить запрос.";}
